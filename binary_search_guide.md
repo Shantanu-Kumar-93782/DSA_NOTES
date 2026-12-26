@@ -88,6 +88,10 @@ Because `mid` **might be the answer**! If `condition(mid)` is true, we can't dis
 
 ---
 
+> [!IMPORTANT]
+> `hi = nums.length - 1` assumes an answer exists. For a true lower bound, use `hi = nums.length`, and check `lo < nums.length` before reading `nums[lo]`.
+> If the condition may never be true, validate the result after the loop (both variants). Guard empty arrays.
+
 ## Template 2 Variants
 
 ### Variant A: Find the **first** element where `condition` is true
@@ -262,6 +266,10 @@ int findMin(int[] nums) {
 
 ---
 
+> Assumes distinct values. With duplicates (LC #154), do `hi--` when `nums[mid] == nums[hi]`.
+
+---
+
 ### Problem 4: Koko Eating Bananas (LC #875)
 > Find the minimum speed `k` such that Koko can eat all bananas in `h` hours.
 
@@ -286,13 +294,25 @@ int minEatingSpeed(int[] piles, int h) {
 
 ---
 
+> **Overflow**: in `canFinish`, total the hours in a `long`, adding `(p - 1) / speed + 1` per pile.
+
+---
+
+## Also Revise
+
+- **LC #33, Search in Rotated Array:** one half is always sorted; check whether the target lies inside it.
+- **LC #74, Search a 2D Matrix:** treat it as a 1D array, with `row = mid / cols` and `col = mid % cols`.
+- **LC #4, Median of Two Sorted Arrays:** binary search the partition point in the smaller array.
+
+---
+
 ## Quick Reference — Which Template?
 
 | Problem Type | Template | Key Condition |
 |---|---|---|
 | Find exact value | `lo <= hi` | `nums[mid] == target` |
 | Lower bound / first occurrence | `lo < hi` | `nums[mid] >= target` → `hi = mid` |
-| Upper bound / last occurrence | `lo < hi` | `nums[mid] <= target` → `lo = mid` (⚠️ ceiling mid) |
+| Last occurrence | `lo < hi` | `nums[mid] <= target` → `lo = mid` (⚠️ ceiling mid) |
 | Search insert position | `lo < hi` | `nums[mid] >= target` → `hi = mid` |
 | Min in rotated array | `lo < hi` | `nums[mid] <= nums[hi]` → `hi = mid` |
 | Capacity / speed / min-max problems | `lo < hi` | `feasible(mid)` → `hi = mid` |
